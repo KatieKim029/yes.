@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Human Geography — Chapters 12 & 13 Study Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161e;
+    --bg3: #1a1e28;
+    --bg4: #222736;
+    --border: #2a2f3d;
+    --text: #e4e8f0;
+    --muted: #7a8099;
+    --c12: #f5a623;
+    --c12-dim: rgba(245,166,35,0.12);
+    --c12-border: rgba(245,166,35,0.3);
+    --c13: #2dd4bf;
+    --c13-dim: rgba(45,212,191,0.10);
+    --c13-border: rgba(45,212,191,0.3);
+    --accent: #6c63ff;
+    --danger: #ff6b6b;
+    --success: #51cf66;
+    --warn: #ffd43b;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,15,20,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 52px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    padding-right: 20px;
+    border-right: 1px solid var(--border);
+    margin-right: 16px;
+    flex-shrink: 0;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  nav a:hover { color: var(--text); background: var(--bg3); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d0f14 0%, #131824 50%, #0d1520 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 32px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 30% 50%, rgba(245,166,35,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 50% at 70% 50%, rgba(45,212,191,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 4px 14px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero h1 span.c12 { color: var(--c12); }
+  .hero h1 span.c13 { color: var(--c13); }
+  .hero-sub {
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 28px;
+    font-size: 15px;
+  }
+  .chapter-pills {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .pill-12 { background: var(--c12-dim); border: 1px solid var(--c12-border); color: var(--c12); }
+  .pill-13 { background: var(--c13-dim); border: 1px solid var(--c13-border); color: var(--c13); }
+  .star-badge { font-size: 16px; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+
+  /* ── CHAPTER MARKERS ── */
+  .ch-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 4px;
+    vertical-align: middle;
+    margin-right: 6px;
+    position: relative;
+    top: -1px;
+  }
+  .ch12 { background: var(--c12-dim); border: 1px solid var(--c12-border); color: var(--c12); }
+  .ch13 { background: var(--c13-dim); border: 1px solid var(--c13-border); color: var(--c13); }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    margin-bottom: 32px;
+  }
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-tag.c12 { color: var(--c12); }
+  .section-tag.c13 { color: var(--c13); }
+  .section-tag.both { color: var(--accent); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .section-intro {
+    color: var(--muted);
+    max-width: 680px;
+    font-size: 14.5px;
+  }
+
+  /* ── KEY ISSUE BLOCKS ── */
+  .ki-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .ki-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .ki-card:hover { border-color: var(--bg4); }
+  .ki-card.c12 { border-left: 3px solid var(--c12); }
+  .ki-card.c13 { border-left: 3px solid var(--c13); }
+  .ki-label {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ki-label.c12 { color: var(--c12); }
+  .ki-label.c13 { color: var(--c13); }
+  .ki-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; line-height: 1.3; }
+  .ki-body { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+  /* ── CONTENT BLOCKS ── */
+  .content-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .content-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .content-block p { color: var(--muted); margin-bottom: 12px; font-size: 14.5px; }
+  .content-block p:last-child { margin-bottom: 0; }
+  .content-block ul {
+    list-style: none;
+    margin: 10px 0;
+    padding: 0;
+  }
+  .content-block ul li {
+    padding: 5px 0 5px 18px;
+    position: relative;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .content-block ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--border);
+    font-size: 12px;
+    top: 7px;
+  }
+  .content-block .highlight { color: var(--text); font-weight: 500; }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    display: flex;
+    gap: 12px;
+  }
+  .callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .callout-body { font-size: 14px; line-height: 1.6; }
+  .callout-body strong { display: block; margin-bottom: 4px; font-weight: 600; }
+  .callout.insight { background: rgba(108,99,255,0.1); border: 1px solid rgba(108,99,255,0.25); }
+  .callout.insight .callout-body { color: #a9a3ff; }
+  .callout.warning { background: rgba(255,107,107,0.08); border: 1px solid rgba(255,107,107,0.2); }
+  .callout.warning .callout-body { color: #ff9999; }
+  .callout.key { background: rgba(255,212,59,0.08); border: 1px solid rgba(255,212,59,0.2); }
+  .callout.key .callout-body { color: #ffe066; }
+  .callout.c12 { background: var(--c12-dim); border: 1px solid var(--c12-border); }
+  .callout.c12 .callout-body { color: #f5c842; }
+  .callout.c13 { background: var(--c13-dim); border: 1px solid var(--c13-border); }
+  .callout.c13 .callout-body { color: #5fe8d8; }
+
+  /* ── VOCAB TABLE ── */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .vocab-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    transition: border-color 0.2s;
+  }
+  .vocab-item:hover { border-color: var(--bg4); }
+  .vocab-term {
+    font-weight: 600;
+    font-size: 13.5px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .vocab-def {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .vocab-item.c12 .vocab-term { color: var(--c12); }
+  .vocab-item.c13 .vocab-term { color: var(--c13); }
+
+  /* ── MODELS DIAGRAM ── */
+  .models-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .model-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .model-card svg { width: 100%; height: 120px; }
+  .model-name {
+    font-weight: 600;
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+  .model-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── HIERARCHY TABLE ── */
+  .hier-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 13.5px;
+  }
+  .hier-table th {
+    background: var(--bg3);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .hier-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    vertical-align: top;
+  }
+  .hier-table tr:last-child td { border-bottom: none; }
+  .hier-table tr:hover td { background: var(--bg3); }
+  .hier-table td:first-child { color: var(--text); font-weight: 500; }
+
+  /* ── PRACTICE QUESTIONS ── */
+  .q-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .q-header {
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .q-header:hover { background: var(--bg3); }
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 2px;
+    min-width: 32px;
+  }
+  .q-text {
+    font-size: 14.5px;
+    font-weight: 500;
+    flex: 1;
+    line-height: 1.5;
+  }
+  .q-meta {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .difficulty {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .easy { background: rgba(81,207,102,0.12); color: #51cf66; border: 1px solid rgba(81,207,102,0.2); }
+  .medium { background: rgba(255,212,59,0.12); color: #ffd43b; border: 1px solid rgba(255,212,59,0.2); }
+  .hard { background: rgba(255,107,107,0.12); color: #ff6b6b; border: 1px solid rgba(255,107,107,0.2); }
+  .toggle-icon {
+    font-size: 18px;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: transform 0.25s;
+    margin-top: 1px;
+  }
+  .q-answer {
+    display: none;
+    padding: 0 20px 18px 64px;
+    background: var(--bg3);
+    border-top: 1px solid var(--border);
+  }
+  .q-answer.open { display: block; }
+  .q-answer p { font-size: 14px; color: var(--muted); padding-top: 14px; line-height: 1.65; }
+  .q-answer strong { color: var(--text); }
+  .q-block.open .toggle-icon { transform: rotate(45deg); }
+
+  /* ── MISCONCEPTIONS ── */
+  .misconception {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media(max-width:600px){ .misconception { grid-template-columns: 1fr; } }
+  .mc-wrong, .mc-right {
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .mc-wrong { background: rgba(255,107,107,0.08); border: 1px solid rgba(255,107,107,0.2); color: #ff9999; }
+  .mc-right { background: rgba(81,207,102,0.08); border: 1px solid rgba(81,207,102,0.2); color: #86efac; }
+  .mc-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; display: block; }
+  .mc-wrong .mc-label { color: #ff6b6b; }
+  .mc-right .mc-label { color: #51cf66; }
+
+  /* ── MNEMONIC CARDS ── */
+  .mnemonic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .mnemonic-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .mnemonic-hook {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+  .mnemonic-hook.c12 { color: var(--c12); }
+  .mnemonic-hook.c13 { color: var(--c13); }
+  .mnemonic-explain { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* ── PROCESS STEPS ── */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 16px 0;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 12px 0;
+    position: relative;
+    z-index: 1;
+  }
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    color: var(--text);
+  }
+  .step-num.c12 { border-color: var(--c12); color: var(--c12); }
+  .step-num.c13 { border-color: var(--c13); color: var(--c13); }
+  .step-content { padding-top: 8px; }
+  .step-title { font-weight: 600; font-size: 14.5px; margin-bottom: 4px; }
+  .step-body { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+  /* ── GLOBAL CITY TIER ── */
+  .tier-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 12px;
+  }
+  .tier-table th {
+    background: var(--bg3);
+    padding: 9px 14px;
+    text-align: left;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .tier-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .tier-table tr:last-child td { border-bottom: none; }
+  .tier-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    display: inline-block;
+  }
+  .alpha-pp { background: rgba(245,166,35,0.15); color: var(--c12); }
+  .alpha-p  { background: rgba(245,166,35,0.1); color: #e09c1f; }
+  .alpha    { background: rgba(200,150,50,0.08); color: #c8963c; }
+  .beta     { background: rgba(200,200,200,0.08); color: #aab; }
+  .gamma    { background: rgba(150,150,180,0.06); color: #8890a8; }
+
+  /* ── TRANSPORT EPOCHS ── */
+  .epoch-timeline {
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    scrollbar-width: thin;
+  }
+  .epoch {
+    flex: 1;
+    min-width: 140px;
+    padding: 16px 14px;
+    border-right: 1px solid var(--border);
+    background: var(--bg3);
+    text-align: center;
+  }
+  .epoch:last-child { border-right: none; }
+  .epoch-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--c13);
+    margin-bottom: 6px;
+  }
+  .epoch-name { font-size: 12.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.3; }
+  .epoch-desc { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .epoch-icon { font-size: 24px; margin-bottom: 8px; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:640px){
+    .hero { padding: 40px 20px; }
+    .container { padding: 0 16px; }
+    .section { padding: 40px 0 32px; }
+    .content-block { padding: 18px; }
+    nav { padding: 0 12px; }
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .divider-text.c12 { color: var(--c12); }
+  .divider-text.c13 { color: var(--c13); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAV
+════════════════════════════════════════ -->
+<nav>
+  <div class="nav-brand">AP HuGe · Ch 12 &amp; 13</div>
+  <a href="#overview">Overview</a>
+  <a href="#ch12">⭐ Ch 12</a>
+  <a href="#central-place">Central Place</a>
+  <a href="#business-services">Business Svcs</a>
+  <a href="#ch13">🔷 Ch 13</a>
+  <a href="#urban-models">Urban Models</a>
+  <a href="#developing">Developing</a>
+  <a href="#transport">Transport</a>
+  <a href="#vocab">Vocab</a>
+  <a href="#misconceptions">Traps</a>
+  <a href="#practice">Practice Qs</a>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<div class="hero">
+  <div class="nav-label" style="display:inline-block;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);border-radius:99px;padding:4px 14px;margin-bottom:20px;">AP Human Geography · The Cultural Landscape</div>
+  <h1>
+    <span class="c12">Settlements &amp; Services</span><br>
+    meets <span class="c13">Urban Patterns</span>
+  </h1>
+  <p class="hero-sub">One comprehensive guide to Chapters 12 and 13 — from a village market to Mexico City's concentric zones.</p>
+  <div class="chapter-pills">
+    <span class="pill pill-12"><span class="star-badge">⭐</span> Chapter 12: Settlements &amp; Services (pp. 390–415)</span>
+    <span class="pill pill-13"><span class="star-badge">🔷</span> Chapter 13: Urban Patterns (pp. 416–449)</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     OVERVIEW
+════════════════════════════════════════ -->
+<div class="section" id="overview">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag both">The Big Picture</div>
+      <h2 class="section-title">What These Chapters Are Really About</h2>
+    </div>
+
+    <div class="content-block" style="border-left: 3px solid var(--accent);">
+      <p>These two chapters answer one core question: <span class="highlight">why do people and services cluster where they do?</span> Chapter 12 zooms out to examine how settlements form and how services (consumer, business, public) distribute themselves across a landscape — introducing central place theory as the master framework. Chapter 13 zooms in to examine what happens <em>inside</em> cities: which models explain where different social groups live, how developed-world cities differ from developing-world cities, and what forces (sprawl, transit, gentrification) are reshaping urban life. Together they form a complete geography of human settlement from the global city down to the neighborhood block.</p>
+    </div>
+
+    <div class="ki-grid">
+      <div class="ki-card c12">
+        <div class="ki-label c12">⭐ Chapter 12 Core Idea</div>
+        <div class="ki-title">Services follow size — bigger settlements attract larger market areas</div>
+        <div class="ki-body">Central place theory predicts that settlement size, service range, and threshold create a predictable, nested hierarchy of places.</div>
+      </div>
+      <div class="ki-card c13">
+        <div class="ki-label c13">🔷 Chapter 13 Core Idea</div>
+        <div class="ki-title">Social geography inside cities is structured — not random</div>
+        <div class="ki-body">Three classic models (concentric zone, sector, multiple nuclei) plus newer variants explain where income groups, ethnicities, and activities locate within urban areas.</div>
+      </div>
+    </div>
+
+    <!-- 5 Highest-ROI Concepts -->
+    <div class="section-tag both" style="margin-bottom:12px;">5 High-ROI Concepts</div>
+    <div class="ki-grid">
+      <div class="ki-card c12">
+        <div class="ki-label c12">⭐ Ch 12 Concept 1</div>
+        <div class="ki-title">Range vs. Threshold</div>
+        <div class="ki-body">Range = max distance customers travel. Threshold = min customers needed to profit. Together they define whether a service can survive at a location.</div>
+      </div>
+      <div class="ki-card c12">
+        <div class="ki-label c12">⭐ Ch 12 Concept 2</div>
+        <div class="ki-title">Basic vs. Nonbasic Businesses</div>
+        <div class="ki-body">Basic businesses export to outsiders → bring money in → stimulate nonbasic businesses that serve locals. This is the engine of settlement growth.</div>
+      </div>
+      <div class="ki-card c12">
+        <div class="ki-label c12">⭐ Ch 12 Concept 3</div>
+        <div class="ki-title">Rank-Size vs. Primate City</div>
+        <div class="ki-body">Rank-size (developed world): #2 city = ½ of #1. Primate city (developing world): #1 is more than twice #2. This reveals development level at a glance.</div>
+      </div>
+      <div class="ki-card c13">
+        <div class="ki-label c13">🔷 Ch 13 Concept 4</div>
+        <div class="ki-title">The Three Urban Structure Models</div>
+        <div class="ki-body">Concentric zone (rings), Sector (wedges), Multiple nuclei (nodes). Knowing which to apply to U.S., European, or developing-country cities is the key skill.</div>
+      </div>
+      <div class="ki-card c13">
+        <div class="ki-label c13">🔷 Ch 13 Concept 5</div>
+        <div class="ki-title">Informal Settlements &amp; Urban Sustainability</div>
+        <div class="ki-body">1 billion+ live in informal settlements in developing cities. Sprawl, gentrification, public transit, and smart growth represent opposite poles in the battle over what cities become.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CHAPTER 12
+════════════════════════════════════════ -->
+<div class="section" id="ch12">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag c12">⭐ Chapter 12</div>
+      <h2 class="section-title">Settlements &amp; Services</h2>
+      <p class="section-intro">Pages 390–415 of <em>The Cultural Landscape</em>. All content in this section is Chapter 12.</p>
+    </div>
+
+    <!-- 12.1 -->
+    <div class="divider"><div class="divider-line"></div><div class="divider-text c12">⭐ Key Issue 12.1 — Where Are Settlements &amp; Services Distributed?</div><div class="divider-line"></div></div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch12">⭐ Ch 12</span>Settlement Basics</h3>
+      <p>A <span class="highlight">settlement</span> is a permanent collection of buildings and inhabitants. They occupy well under 1% of Earth's surface but house nearly all humans.</p>
+      <ul>
+        <li><span class="highlight">Rural settlement</span>: community where most people engage in agriculture</li>
+        <li><span class="highlight">Urban settlement</span>: community where people work in secondary- and tertiary-sector jobs</li>
+        <li>~57% of world population lives in urban settlements; 79% in developed vs. 53% in developing countries (Latin America is an exception at 81%)</li>
+        <li><span class="highlight">Megacity</span>: total population &gt;10 million</li>
+        <li><span class="highlight">Metacity</span>: total population &gt;20 million</li>
+      </ul>
+      <div class="callout c12">
+        <div class="callout-icon">⭐</div>
+        <div class="callout-body"><strong>Louis Wirth's 3 Urban Traits</strong> A city = large size + high population density + social heterogeneity. These three characteristics together produce distinctive urban social behavior — specialization, contractual relationships, tolerance of diversity.</div>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch12">⭐ Ch 12</span>Three Types of Services</h3>
+      <div class="ki-grid" style="margin-top:0;">
+        <div class="ki-card">
+          <div class="ki-title">Consumer Services</div>
+          <div class="ki-body">Primarily serve individual consumers. Includes retail, education, health, leisure. (Largest sector in developed countries.)</div>
+        </div>
+        <div class="ki-card">
+          <div class="ki-title">Business Services</div>
+          <div class="ki-body">Primarily meet needs of other businesses. Includes professional, financial, and transportation services. Cluster in global cities.</div>
+        </div>
+        <div class="ki-card">
+          <div class="ki-title">Public Services</div>
+          <div class="ki-body">Offered by government to provide security and protection for citizens and businesses. E.g., defense, police, courts.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12.2 -->
+    <div class="divider"><div class="divider-line"></div><div class="divider-text c12">⭐ Key Issue 12.2 — Why Do Services Cluster in Settlements?</div><div class="divider-line"></div></div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch12">⭐ Ch 12</span>Rural Settlement Patterns</h3>
+      <ul>
+        <li><span class="highlight">Dispersed rural settlement</span>: isolated individual farms (typical U.S. Middle Atlantic origin)</li>
+        <li><span class="highlight">Clustered rural settlement</span>: families live close together with fields surrounding the cluster (common in New England, Africa, Europe historically)</li>
+        <li>Clustered types: <em>circular</em> (Maasai kraal, central open space) and <em>linear</em> (along road/river — Québec long lots)</li>
+        <li><span class="highlight">Enclosure movement</span> (UK, 1750–1850): consolidated small strips into large farms → pushed rural workers to urban factories → massive urbanization</li>
+      </ul>
+    </div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch12">⭐ Ch 12</span>Services in Early Urban Settlements</h3>
+      <p>Settlements first appeared ~2500 BCE in the eastern Mediterranean. Three types of services came in sequence:</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num c12">1</div>
+          <div class="step-content">
+            <div class="step-title">Consumer Services first</div>
+            <div class="step-body">Earliest settlements provided permanent burial places and ceremony (temples). Ziggurat of Ur (Iraq) ~2000 BCE is an example.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num c12">2</div>
+          <div class="step-content">
+            <div class="step-title">Business Services second</div>
+            <div class="step-body">Trading centers where surplus food and goods were stored and exchanged. Officials set fair prices, kept records, created currency.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num c12">3</div>
+          <div class="step-content">
+            <div class="step-title">Public Services last</div>
+            <div class="step-body">Political leaders and defense forces to protect residents and surrounding hinterland.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12.3 -->
+    <div class="divider"><div class="divider-line"></div><div class="divider-text c12">⭐ Key Issue 12.3 — Where Are Business Services Distributed?</div><div class="divider-line"></div></div>
+
+    <div id="business-services" class="content-block">
+      <h3><span class="ch-badge ch12">⭐ Ch 12</span>Global Cities (World Cities)</h3>
+      <p>A <span class="highlight">global city</span> is a major center for the provision of services in the global economy. Ranked by economic, political, cultural, and infrastructure factors.</p>
+      <table class="tier-table">
+        <thead>
+          <tr><th>Tier</th><th>Key Examples</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tier-badge alpha-pp">Alpha++</span></td><td>London, New York</td><td>Dominant nodes of global economy</td></tr>
+          <tr><td><span class="tier-badge alpha-p">Alpha+</span></td><td>Singapore, Hong Kong, Paris, Tokyo, Dubai</td><td>Primary nodes in global economic network</td></tr>
+          <tr><td><span class="tier-badge alpha">Alpha</span></td><td>Chicago, LA, Toronto, Frankfurt</td><td>Strong links into global network</td></tr>
+          <tr><td><span class="tier-badge beta">Beta</span></td><td>Houston, Atlanta, Phoenix</td><td>Link economic regions into global network</td></tr>
+          <tr><td><span class="tier-badge gamma">Gamma</span></td><td>Nashville, Columbus, Orlando</td><td>Smaller global integration</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px;">Business services concentrated in global cities: <strong>financial institutions</strong>, <strong>corporate HQs</strong>, and <strong>professional services</strong> (lawyers, accountants, ad agencies).</p>
+    </div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch12">⭐ Ch 12</span>Business Services in Developing Countries</h3>
+      <div class="ki-grid" style="margin-top:8px;">
+        <div class="ki-card">
+          <div class="ki-title">Offshore Financial Services</div>
+          <div class="ki-body">Small island microstates/dependencies offer: (1) low/no taxes on income and capital gains, (2) strict bank secrecy/privacy laws. The U.S. loses ~$100B in tax revenue annually. Examples: Cayman Islands, Bahamas, Liechtenstein, Hong Kong.</div>
+        </div>
+        <div class="ki-card">
+          <div class="ki-title">Business-Process Outsourcing (BPO)</div>
+          <div class="ki-body">Back-office functions (insurance claims, payroll, credit card processing) moved to developing countries for <strong>low wages</strong> and <strong>English language ability</strong>. Major hubs: India, Philippines (Australian/American accent call centers), Malaysia.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch12">⭐ Ch 12</span>Economic Base of Settlements</h3>
+      <div class="ki-grid" style="margin-top:8px;">
+        <div class="ki-card" style="border-left:3px solid var(--c12);">
+          <div class="ki-title">Basic Businesses</div>
+          <div class="ki-body">Export primarily to customers <em>outside</em> the settlement. These bring new money in. Example: Detroit auto factories, Seattle aerospace.</div>
+        </div>
+        <div class="ki-card">
+          <div class="ki-title">Nonbasic Businesses</div>
+          <div class="ki-body">Serve primarily customers <em>inside</em> the settlement. These multiply as basic businesses grow. Example: supermarkets, dentists, coffee shops serving auto workers.</div>
+        </div>
+      </div>
+      <div class="callout insight">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body"><strong>Economic Multiplier Effect</strong> New basic businesses → new workers move in → workers bring families → nonbasic services open to serve everyone. This is WHY settlements grow. The reverse (Detroit auto decline) causes entire service sectors to collapse.</div>
+      </div>
+      <p><span class="highlight">Distribution of Talent</span>: Settlements also compete for talented workers. STEM pros prefer Seattle, Boston, Atlanta, Austin. Creative artists prefer NYC, SF, LA. Recent grads prefer Cincinnati, Columbus, St. Louis.</p>
+    </div>
+
+    <!-- 12.4 -->
+    <div class="divider"><div class="divider-line"></div><div class="divider-text c12">⭐ Key Issue 12.4 — Where Are Consumer Services Distributed?</div><div class="divider-line"></div></div>
+
+    <div id="central-place" class="content-block">
+      <h3><span class="ch-badge ch12">⭐ Ch 12</span>Central Place Theory</h3>
+      <p>Proposed by German geographer <span class="highlight">Walter Christaller</span> in the 1930s based on studies of southern Germany; further developed by August Lösch and Brian Berry in the 1950s.</p>
+      <p><span class="highlight">Central place</span> = market center for the exchange of goods and services from a surrounding area (called the <span class="highlight">market area</span> or <span class="highlight">hinterland</span>). Located centrally to maximize accessibility.</p>
+
+      <div class="ki-grid" style="margin-top:16px;">
+        <div class="ki-card" style="border-left:3px solid var(--c12);">
+          <div class="ki-title">Range of a Service</div>
+          <div class="ki-body">Maximum distance people will travel to obtain a service. Convenience stores = small range (~5 km). Stadiums = large range (&gt;100 km). <br><br>Range is measured in <em>travel time</em>, not just distance.</div>
+        </div>
+        <div class="ki-card">
+          <div class="ki-title">Threshold of a Service</div>
+          <div class="ki-body">Minimum number of customers needed to support the service profitably. Family Dollar ~25,000; Target ~100,000. Larger threshold = fewer locations = larger settlements needed.</div>
+        </div>
+        <div class="ki-card">
+          <div class="ki-title">Gravity Model</div>
+          <div class="ki-body">Optimal service location is <em>directly</em> related to population (threshold) and <em>inversely</em> related to distance (range). More people nearby = more customers; farther away = fewer customers.</div>
+        </div>
+      </div>
+
+      <div class="callout warning">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body"><strong>Why Hexagons?</strong> Geographers use hexagons to depict market areas because circles leave gaps (some people not served) or overlap. Squares nest without gaps but corners are farther from center than sides. Hexagons are the compromise — they nest, and the variation in distance from center is less than a square.</div>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch12">⭐ Ch 12</span>Settlement Hierarchy: Rank-Size vs. Primate City</h3>
+      <table class="hier-table">
+        <thead><tr><th>Feature</th><th>Rank-Size Rule</th><th>Primate City Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Definition</td><td>nth largest city = 1/n × population of #1</td><td>#1 city ≥ 2× population of #2 city</td></tr>
+          <tr><td>Pattern</td><td>Gradual, regular hierarchy</td><td>Single dominant megacity</td></tr>
+          <tr><td>Typical context</td><td>Developed countries (USA, Canada, Australia)</td><td>Many developing countries (Mexico, many African nations)</td></tr>
+          <tr><td>Example</td><td>USA: New York #1, LA ~½ of NY's pop.</td><td>Mexico: Mexico City (CDMX) 10× Toluca (5th city)</td></tr>
+          <tr><td>What it means</td><td>Sufficient wealth to provide services throughout country</td><td>Wealth concentrated; rural areas lack adequate services</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch12">⭐ Ch 12</span>Periodic Markets, E-Commerce &amp; Sharing Economy</h3>
+      <ul>
+        <li><span class="highlight">Periodic market</span>: collection of individual vendors in a location on specified days (developing world + European farmers markets). Vendors rotate among multiple villages.</li>
+        <li><span class="highlight">E-commerce</span> (Amazon): three stages — <strong>Procurement &amp; Fulfillment</strong> (264 centers in densely populated areas) → <strong>Distribution</strong> (Amazon Air at 50 airports) → <strong>Last Mile</strong> (parcel hubs → sorting centers → local delivery)</li>
+        <li><span class="highlight">House sharing</span> (Airbnb, est. 2007): 12.7M listings in 100K+ cities. Consumer service for guests, business service for Airbnb Corp. Negative impacts: loss of affordable housing, noise.</li>
+        <li><span class="highlight">Ridesharing</span> (Uber, Lyft): Uber claims drivers = independent contractors (business service); taxi drivers argue unfair competition (no same regulations as taxis).</li>
+        <li><span class="highlight">Media market area</span>: region receiving same TV/radio/newspaper/internet content. US divided into 171 functional regions ("daily urban systems"). Largest media markets surround largest urban settlements.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CHAPTER 13
+════════════════════════════════════════ -->
+<div class="section" id="ch13">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag c13">🔷 Chapter 13</div>
+      <h2 class="section-title">Urban Patterns</h2>
+      <p class="section-intro">Pages 416–449 of <em>The Cultural Landscape</em>. All content in this section is Chapter 13.</p>
+    </div>
+
+    <!-- 13.1 -->
+    <div class="divider"><div class="divider-line"></div><div class="divider-text c13">🔷 Key Issue 13.1 — Why Are Urban Settlements Challenging to Define?</div><div class="divider-line"></div></div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch13">🔷 Ch 13</span>Defining the Urban Area</h3>
+      <p>The boundaries of a city on a map rarely reflect how people actually use urban space. The U.S. Census uses multiple overlapping definitions:</p>
+      <table class="hier-table">
+        <thead><tr><th>Term</th><th>Definition</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Municipality / Central City</td><td>Legally incorporated, self-governing urban settlement</td><td>City of Indianapolis</td></tr>
+          <tr><td>Urbanized Area (UA)</td><td>≥50,000 inhabitants, central city + surrounding suburbs</td><td>Indianapolis UA</td></tr>
+          <tr><td>Urban Cluster (UC)</td><td>2,500–50,000 inhabitants</td><td>Small cities, large towns</td></tr>
+          <tr><td>Metropolitan Statistical Area (MSA)</td><td>Urbanized area of ≥50K + adjacent counties functionally connected by commuting</td><td>Indianapolis-Carmel-Anderson MSA</td></tr>
+          <tr><td>Micropolitan Statistical Area (μSA)</td><td>Urban core of 10K–50K + adjacent counties</td><td>Columbus, Indiana μSA</td></tr>
+          <tr><td>Core-Based Statistical Area (CBSA)</td><td>Collective term for MSAs and μSAs combined</td><td>All CBSAs in Indiana</td></tr>
+          <tr><td>Combined Statistical Area (CSA)</td><td>Two or more CBSAs tied by commuting patterns</td><td>Chicago–Naperville–Elgin CSA</td></tr>
+          <tr><td>Megalopolis</td><td>Continuous urban complex spanning multiple metros</td><td>BosWash (Boston to Washington DC)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch13">🔷 Ch 13</span>The Central Business District (CBD)</h3>
+      <ul>
+        <li>Area where business, public, and many consumer services cluster</li>
+        <li><strong>North American CBD characteristics</strong>: very high land values → tall buildings; underground pedestrian networks (Montreal, Minneapolis); skyways; daytime population much larger than nighttime (commuters)</li>
+        <li>Cities are surrounded by numerous independent suburban <span class="highlight">municipalities</span>; this fragmentation makes regional planning difficult</li>
+        <li><span class="highlight">Annexation</span>: legally adding surrounding land area to a city; more common in the South and West than Northeast (where early suburbs incorporated before cities could annex)</li>
+        <li><span class="highlight">Edge city</span>: node of office and retail activity on the edge of an urban area (e.g., Tyson's Corner, VA)</li>
+      </ul>
+    </div>
+
+    <!-- 13.2 -->
+    <div id="urban-models" class="divider"><div class="divider-line"></div><div class="divider-text c13">🔷 Key Issue 13.2 — People Distribution in Developed Countries' Cities</div><div class="divider-line"></div></div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch13">🔷 Ch 13</span>Four Models of Urban Structure (Developed Countries)</h3>
+
+      <div class="models-grid">
+        <div class="model-card">
+          <!-- Concentric Zone SVG -->
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="80" cy="60" r="55" fill="#1e3a2f" stroke="#2dd4bf22" stroke-width="1"/>
+            <circle cx="80" cy="60" r="42" fill="#1a3525" stroke="#2dd4bf22" stroke-width="1"/>
+            <circle cx="80" cy="60" r="30" fill="#153020" stroke="#2dd4bf22" stroke-width="1"/>
+            <circle cx="80" cy="60" r="18" fill="#0f2a18" stroke="#2dd4bf22" stroke-width="1"/>
+            <circle cx="80" cy="60" r="8" fill="#2dd4bf" opacity="0.7"/>
+            <text x="80" y="63" text-anchor="middle" fill="#2dd4bf" font-size="6" font-family="monospace">CBD</text>
+          </svg>
+          <div class="model-name">Concentric Zone Model</div>
+          <div class="model-desc">Burgess (1924). Rings radiating outward from CBD. Zone 1: CBD → Zone 2: transition (factories, poor) → Zone 3: working-class → Zone 4: middle-class → Zone 5: commuter suburbs</div>
+        </div>
+        <div class="model-card">
+          <!-- Sector Model SVG -->
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="80" cy="60" r="55" fill="#1a2035" stroke="#22304488" stroke-width="1"/>
+            <!-- wedges -->
+            <path d="M80,60 L80,5 A55,55 0 0,1 133,87 Z" fill="#1e3a5f" opacity="0.8"/>
+            <path d="M80,60 L133,87 A55,55 0 0,1 27,87 Z" fill="#1a2a50" opacity="0.8"/>
+            <path d="M80,60 L27,87 A55,55 0 0,1 80,5 Z" fill="#152040" opacity="0.8"/>
+            <circle cx="80" cy="60" r="8" fill="#6c63ff" opacity="0.8"/>
+            <text x="80" y="63" text-anchor="middle" fill="white" font-size="5.5" font-family="monospace">CBD</text>
+          </svg>
+          <div class="model-name">Sector Model</div>
+          <div class="model-desc">Hoyt (1939). Wedge-shaped sectors radiating from CBD. High-income sector aligns with best transit/natural amenities; industrial sector along rail lines.</div>
+        </div>
+        <div class="model-card">
+          <!-- Multiple Nuclei SVG -->
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="160" height="120" fill="#15151f" rx="4"/>
+            <ellipse cx="50" cy="45" rx="22" ry="16" fill="#1e2540" stroke="#444" stroke-width="0.5"/>
+            <text x="50" y="48" text-anchor="middle" fill="#6c63ff" font-size="5" font-family="monospace">CBD</text>
+            <ellipse cx="105" cy="35" rx="18" ry="13" fill="#1a2035" stroke="#444" stroke-width="0.5"/>
+            <text x="105" y="38" text-anchor="middle" fill="#888" font-size="4.5" font-family="monospace">Industry</text>
+            <ellipse cx="110" cy="80" rx="22" ry="14" fill="#1d2838" stroke="#444" stroke-width="0.5"/>
+            <text x="110" y="83" text-anchor="middle" fill="#888" font-size="4.5" font-family="monospace">Suburb</text>
+            <ellipse cx="45" cy="88" rx="20" ry="13" fill="#1a2530" stroke="#444" stroke-width="0.5"/>
+            <text x="45" y="91" text-anchor="middle" fill="#888" font-size="4.5" font-family="monospace">Outlying</text>
+          </svg>
+          <div class="model-name">Multiple Nuclei Model</div>
+          <div class="model-desc">Harris &amp; Ullman (1945). Multiple nodes, each with specialized activity. Different land uses develop around each node. No single dominant center.</div>
+        </div>
+        <div class="model-card">
+          <!-- Galactic Model SVG -->
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="160" height="120" fill="#0e0f18" rx="4"/>
+            <!-- beltway ring -->
+            <circle cx="80" cy="60" r="50" fill="none" stroke="#2dd4bf33" stroke-width="3" stroke-dasharray="6 4"/>
+            <!-- CBD center -->
+            <circle cx="80" cy="60" r="12" fill="#1a2535" stroke="#6c63ff66" stroke-width="1.5"/>
+            <text x="80" y="63" text-anchor="middle" fill="#6c63ff" font-size="5.5" font-family="monospace">CBD</text>
+            <!-- edge nodes on ring -->
+            <circle cx="80" cy="12" r="7" fill="#1e3030" stroke="#2dd4bf55" stroke-width="1"/>
+            <circle cx="128" cy="60" r="7" fill="#1e3030" stroke="#2dd4bf55" stroke-width="1"/>
+            <circle cx="80" cy="108" r="7" fill="#1e3030" stroke="#2dd4bf55" stroke-width="1"/>
+            <circle cx="32" cy="60" r="7" fill="#1e3030" stroke="#2dd4bf55" stroke-width="1"/>
+            <text x="80" y="14" text-anchor="middle" fill="#2dd4bf" font-size="4" font-family="monospace">Edge</text>
+            <text x="128" y="62" text-anchor="middle" fill="#2dd4bf" font-size="4" font-family="monospace">Edge</text>
+            <text x="80" y="110" text-anchor="middle" fill="#2dd4bf" font-size="4" font-family="monospace">Edge</text>
+            <text x="32" y="62" text-anchor="middle" fill="#2dd4bf" font-size="4" font-family="monospace">Edge</text>
+          </svg>
+          <div class="model-name">Galactic / Peripheral Model</div>
+          <div class="model-desc">Muller (1976). Edge cities strung along an outer beltway. Nodes tied together by highway. Most descriptive of post-WWII American suburbanization.</div>
+        </div>
+      </div>
+
+      <div class="callout c13" style="margin-top:20px;">
+        <div class="callout-icon">🔷</div>
+        <div class="callout-body"><strong>European vs. U.S. Cities</strong> European cities: denser historic centers (preserved), upper classes live closer to city center (inverted from U.S.), better public transit, less suburban sprawl, smaller market areas due to less private vehicle use. The concentric zone model is less applicable; the sector model fits better.</div>
+      </div>
+
+      <p style="margin-top:16px;"><span class="highlight">Social area analysis</span>: statistical method to identify where people of similar living standards, ethnic backgrounds, and lifestyles live within an urban area — empirical foundation behind the models.</p>
+    </div>
+
+    <!-- 13.3 -->
+    <div id="developing" class="divider"><div class="divider-line"></div><div class="divider-text c13">🔷 Key Issue 13.3 — People Distribution in Developing Countries' Cities</div><div class="divider-line"></div></div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch13">🔷 Ch 13</span>Premodern Cities: Colonial Legacy</h3>
+      <div class="ki-grid" style="margin-top:8px;">
+        <div class="ki-card" style="border-left:3px solid var(--c13);">
+          <div class="ki-title">Medieval Beijing (Premodern)</div>
+          <div class="ki-body">Yuan dynasty (Kublai Khan, 1264): built Dadu with checkerboard streets, palaces on islands, outer wall. Ming dynasty (1368): added Forbidden City, Temple of Heaven. Rings of city organized around imperial power.</div>
+        </div>
+        <div class="ki-card">
+          <div class="ki-title">Colonial City Imposition</div>
+          <div class="ki-body">Europeans imposed standardized plans. Spanish "Laws of the Indies" (1573): gridiron streets, central church plaza, walls, parish neighborhoods. Two-city pattern emerged: precolonial core + colonial addition (Fès/Fez, Morocco: Medina + French New Town).</div>
+        </div>
+      </div>
+      <div class="callout insight">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body"><strong>Key Case: Fès (Fez), Morocco</strong> Two distinct nodes: the <em>Medina</em> (precolonial Islamic city — narrow winding streets, bazaar, mosque at center) and the <em>New Town</em> (French colonial addition — wide geometrical streets, public squares, lower density). This dual-city structure persists in many former colonies.</div>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch13">🔷 Ch 13</span>Urban Models Applied to Developing Countries</h3>
+      <div class="ki-grid" style="margin-top:8px;">
+        <div class="ki-card">
+          <div class="ki-title">Concentric Zones (DeBlij Model — Sub-Saharan Africa)</div>
+          <div class="ki-body"><em>Inverse</em> of U.S. pattern: wealthy live in <strong>inner rings</strong> (better services, water, electricity, paved roads); poorest live in <strong>outer rings</strong> in informal settlements. Rings constantly added at periphery as rural migrants arrive.</div>
+        </div>
+        <div class="ki-card">
+          <div class="ki-title">Sector Model (Griffin-Ford — Latin America)</div>
+          <div class="ki-body">Elite residential sector extends outward along a "spine" (wide boulevard) from CBD. Santiago, Chile example: wealthy in northeast (Vitacura), poor in southwest (Maipú). Periferico (outer ring) = squatter settlements.</div>
+        </div>
+        <div class="ki-card">
+          <div class="ki-title">Multiple Nuclei (McGee — SE Asia)</div>
+          <div class="ki-body">No strong CBD. Functions dispersed to multiple nodes. "Alien zones" for newcomers. Market gardening zone on periphery. Cities reflect pre-colonial structure + new development nodes.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch13">🔷 Ch 13</span>Informal Settlements (Squatter Settlements)</h3>
+      <p>The <span class="highlight">United Nations</span> defines an <span class="highlight">informal settlement</span> as a residential area where housing has been built on land to which occupants have no legal claim OR has not been built to city standards.</p>
+      <ul>
+        <li>Over <strong>1 billion people</strong> lived in informal settlements in 2020</li>
+        <li>Regional names: <em>barriadas / favelas</em> (Latin America), <em>bidonvilles</em> (North Africa), <em>bustees</em> (India), <em>gecekondu</em> (Türkiye), <em>barong-barong</em> (Philippines)</li>
+        <li>Homes made of cardboard, wood boxes, crushed cans; water from central well or truck; electricity often "stolen" from power lines</li>
+        <li>Residents may walk 2 hours to reach employment</li>
+      </ul>
+      <div class="callout key">
+        <div class="callout-icon">📍</div>
+        <div class="callout-body"><strong>Mexico City Case Study</strong> Three stages: (1) <strong>Precolonial</strong> — Aztec Tenochtitlán on Lake Texcoco island, ~200–400K people, dominated by Great Temple; (2) <strong>Colonial</strong> — Spanish destroyed Tenochtitlán 1521, built gridiron streets around Zócalo (main plaza); (3) <strong>Modern</strong> — 22M metro population, outer rings = informal settlements on hillsides; high-income sector = southwest along Paseo de la Reforma.</div>
+      </div>
+    </div>
+
+    <!-- 13.4 -->
+    <div id="transport" class="divider"><div class="divider-line"></div><div class="divider-text c13">🔷 Key Issue 13.4 — Why Might Urban Settlements Be More Sustainable?</div><div class="divider-line"></div></div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch13">🔷 Ch 13</span>Transportation Epochs (John Borchert)</h3>
+      <div class="epoch-timeline">
+        <div class="epoch">
+          <div class="epoch-icon">⛵</div>
+          <div class="epoch-year">1790–1830</div>
+          <div class="epoch-name">Sail-Wagon Epoch</div>
+          <div class="epoch-desc">Cities clustered on Atlantic Coast. Wind-powered ships + wagons.</div>
+        </div>
+        <div class="epoch">
+          <div class="epoch-icon">🚂</div>
+          <div class="epoch-year">1830–1870</div>
+          <div class="epoch-name">Iron Horse Epoch</div>
+          <div class="epoch-desc">Steam railroads from outlying areas into cities; canals linked inland cities.</div>
+        </div>
+        <div class="epoch">
+          <div class="epoch-icon">🛤️</div>
+          <div class="epoch-year">1870–1920</div>
+          <div class="epoch-name">Steel Rail Epoch</div>
+          <div class="epoch-desc">Long-haul rail connected urban areas nationwide. Travel time greatly reduced.</div>
+        </div>
+        <div class="epoch">
+          <div class="epoch-icon">🚗</div>
+          <div class="epoch-year">1920–1970</div>
+          <div class="epoch-name">Auto-Air-Amenity Epoch</div>
+          <div class="epoch-desc">Gasoline engine → cars dominate within &amp; between cities. Suburban explosion.</div>
+        </div>
+        <div class="epoch">
+          <div class="epoch-icon">🛰️</div>
+          <div class="epoch-year">1970–?</div>
+          <div class="epoch-name">Satellite-Electronic-Jet Epoch</div>
+          <div class="epoch-desc">Electronic communication + air travel. Remote work possible. Current era.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch13">🔷 Ch 13</span>Motor Vehicles: Benefits &amp; Costs</h3>
+      <div class="ki-grid" style="margin-top:8px;">
+        <div class="ki-card" style="border-left:3px solid var(--success);">
+          <div class="ki-title">Benefits</div>
+          <div class="ki-body">Comfort, choice, flexibility. Perceived lower cost (annual costs like insurance are ignored in per-trip mental accounting). 83% of all U.S. trips by private vehicle; 75% even in large metros.</div>
+        </div>
+        <div class="ki-card" style="border-left:3px solid var(--danger);">
+          <div class="ki-title">Costs</div>
+          <div class="ki-body">Environmental costs; cities devote ~¼ of land to roads/parking. Average American wasted 22 gallons of gas and 54 hours in traffic jams in 2019. Total congestion cost: $190 billion/year in U.S.</div>
+        </div>
+      </div>
+      <p style="margin-top:12px;"><span class="highlight">Controlling vehicles</span>: congestion charges (London: £12.50 + ULEZ charge), high-occupancy vehicle (HOV) lanes, permits (Jakarta: even/odd license plates), bans (cars banned from central areas in Amsterdam, Brussels, Copenhagen, Vienna).</p>
+    </div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch13">🔷 Ch 13</span>Public Transport: Benefits, Challenges &amp; Rush Hour</h3>
+      <ul>
+        <li><span class="highlight">Rush hour</span>: four consecutive 15-minute periods with heaviest traffic (morning into CBD + afternoon out)</li>
+        <li>Public transit: <strong>heavy rail</strong> (underground subways, metro, elevated trains), <strong>light rail</strong> (trams, streetcars), <strong>bus</strong></li>
+        <li>Buses and rail are more efficient per person than cars; less polluting; use far less land</li>
+        <li>U.S. public transit peaked at 23 billion riders/year in 1940s, dropped to ~6B in 1970, partially recovered to ~10B in 2019, crashed to &lt;5B in COVID-2020</li>
+        <li><strong>Challenge</strong>: Vicious cycle — low ridership → deficit → fare increases → fewer riders → more deficits</li>
+        <li>Munich has 103 km U-Bahn + 530 km S-Bahn + 79 km trams; Indianapolis (comparable population) has zero rail</li>
+      </ul>
+    </div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch13">🔷 Ch 13</span>Gentrification, Sprawl &amp; Smart Growth</h3>
+      <div class="ki-grid" style="margin-top:8px;">
+        <div class="ki-card" style="border-left:3px solid var(--c13);">
+          <div class="ki-title">Gentrification</div>
+          <div class="ki-body">Converting an urban neighborhood from predominantly low-income, renter-occupied → middle/high-income, owner-occupied. Attracts urban amenities; displaces lower-income residents when rents spike. Example: Over-the-Rhine, Cincinnati; many NYC neighborhoods.</div>
+        </div>
+        <div class="ki-card">
+          <div class="ki-title">Suburban Sprawl</div>
+          <div class="ki-body">Development of suburbs at relatively low density at locations not contiguous to existing built-up area. Caused by cheap land, developer economics, desire for large lots. Costs: more roads, more energy, agricultural land lost.</div>
+        </div>
+        <div class="ki-card">
+          <div class="ki-title">Smart Growth</div>
+          <div class="ki-body">10 principles: mix of residential &amp; commercial uses, range of housing types, walkable neighborhoods, compact design, preserve rural land. Key tool: <strong>urban growth boundary</strong> (Portland, OR requires all development within the UGB).</div>
+        </div>
+        <div class="ki-card">
+          <div class="ki-title">Density Gradient</div>
+          <div class="ki-body">Number of houses per unit of land decreases as distance from city center increases. Two modern trends: (1) fewer people in center (decline of inner-city residential areas), (2) denser suburbs through apartment/condo construction — both flatten the gradient.</div>
+        </div>
+      </div>
+      <p style="margin-top:12px;"><span class="highlight">Suburban segregation</span>: <strong>residential</strong> (housing built for specific income level, reinforced by zoning ordinances) and <strong>commercial</strong> (separated from residential by zoning). Zoning ordinances legally protect homogeneity in many suburbs.</p>
+    </div>
+
+    <div class="content-block">
+      <h3><span class="ch-badge ch13">🔷 Ch 13</span>Inner-City Challenges</h3>
+      <ul>
+        <li><strong>Job skills mismatch</strong>: inner-city residents lack technical training for factory work; service jobs with modest skills are in suburbs, hard to reach without cars</li>
+        <li><strong>Homelessness</strong>: ~570,000 Americans; principally caused by insufficient income to afford housing; ¼ are children</li>
+        <li><strong>Family challenges</strong>: majority of inner-city births to unwed mothers; single-parent households; government assistance reduces if partner returns</li>
+        <li><strong>Health &amp; safety</strong>: elevated crime, drug use, inadequate police/hospitals; food deserts (limited grocery access)</li>
+        <li><strong>Congestion cost externalities</strong>: mostly borne by low-income residents who cannot escape to suburbs</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     VOCAB
+════════════════════════════════════════ -->
+<div class="section" id="vocab">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag both">Reference</div>
+      <h2 class="section-title">Key Vocabulary</h2>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-text c12">⭐ Chapter 12 Terms</div><div class="divider-line"></div></div>
+    <div class="vocab-grid">
+      <div class="vocab-item c12"><div class="vocab-term">Settlement</div><div class="vocab-def">Permanent collection of buildings and inhabitants</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Rural Settlement</div><div class="vocab-def">Community where most people are engaged in agriculture</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Urban Settlement</div><div class="vocab-def">Community where people work in secondary- and tertiary-sector jobs</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Megacity</div><div class="vocab-def">Urban settlement with total population exceeding 10 million</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Metacity</div><div class="vocab-def">Urban settlement with total population exceeding 20 million</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Consumer Service</div><div class="vocab-def">Business providing services primarily to individual consumers (retail, health, education, leisure)</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Business Service</div><div class="vocab-def">Service that primarily meets needs of other businesses (professional, financial, transportation)</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Public Service</div><div class="vocab-def">Service offered by government to provide security and protection</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Dispersed Rural Settlement</div><div class="vocab-def">Settlement pattern with isolated farms rather than clustered villages</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Clustered Rural Settlement</div><div class="vocab-def">Agricultural community where houses and farm buildings sit close together, fields surround them</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Enclosure Movement</div><div class="vocab-def">UK (1750–1850): consolidation of small landholdings into large farms, displacing rural workers to cities</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Global City</div><div class="vocab-def">Major center for provision of services in the global economy (alpha++: London, New York)</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Economic Base</div><div class="vocab-def">Community's collection of basic businesses</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Basic Business</div><div class="vocab-def">Exports products/services primarily to customers outside the settlement (brings money in)</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Nonbasic Business</div><div class="vocab-def">Sells products primarily to consumers in the same community</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Central Place</div><div class="vocab-def">Market center for exchange of services by people attracted from surrounding area</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Central Place Theory</div><div class="vocab-def">Christaller's theory explaining distribution of services based on settlements serving as market centers; larger settlements fewer and farther apart</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Market Area (Hinterland)</div><div class="vocab-def">Area surrounding a service from which customers are attracted</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Range</div><div class="vocab-def">Maximum distance people are willing to travel to use a service</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Threshold</div><div class="vocab-def">Minimum number of people needed to support a service</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Gravity Model</div><div class="vocab-def">Predicts optimal service location: directly related to population (threshold) and inversely related to distance (range)</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Rank-Size Rule</div><div class="vocab-def">nth largest settlement = 1/n of the population of the largest (typical of developed countries)</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Primate City</div><div class="vocab-def">Largest settlement in a country if it has more than twice as many people as the second-ranking settlement</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Primate City Rule</div><div class="vocab-def">Pattern where largest settlement has more than twice as many people as second-ranking settlement</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Periodic Market</div><div class="vocab-def">Collection of individual vendors who come together to offer goods and services in a location on specified days</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Media Market Area</div><div class="vocab-def">Area where population receives the same TV and radio broadcasts, newspapers, and similar internet content</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Social Heterogeneity</div><div class="vocab-def">People from varied racial, ethnic, and national backgrounds with diverse lifestyle preferences (Louis Wirth's third urban trait)</div></div>
+      <div class="vocab-item c12"><div class="vocab-term">Urbanization</div><div class="vocab-def">Increase in percentage and number of people living in urban settlements</div></div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-text c13">🔷 Chapter 13 Terms</div><div class="divider-line"></div></div>
+    <div class="vocab-grid">
+      <div class="vocab-item c13"><div class="vocab-term">Municipality / Incorporated Place / Central City</div><div class="vocab-def">Urban settlement legally incorporated into an independent, self-governing unit</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">CBD (Central Business District)</div><div class="vocab-def">Area of a city where business, consumer, and public services cluster</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Metropolitan Statistical Area (MSA)</div><div class="vocab-def">Urbanized area of ≥50,000 + adjacent counties functionally tied to central city by commuting</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Micropolitan Statistical Area (μSA)</div><div class="vocab-def">Urban core 10,000–50,000 + tied adjacent counties</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Core-Based Statistical Area (CBSA)</div><div class="vocab-def">Collective term for all metropolitan and micropolitan statistical areas</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Combined Statistical Area (CSA)</div><div class="vocab-def">Two or more CBSAs tied together by commuting patterns</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Megalopolis</div><div class="vocab-def">Continuous urban complex, such as the northeastern US (BosWash corridor)</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Annexation</div><div class="vocab-def">Legally adding land area to a city in the United States</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Edge City</div><div class="vocab-def">Node of office and retail activities on the edge of an urban area</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Galactic (Peripheral) Model</div><div class="vocab-def">North American urban model with inner city surrounded by large suburban residential/business areas tied by beltway</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Concentric Zone Model</div><div class="vocab-def">Burgess model: social groups arranged in concentric rings from CBD outward</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Sector Model</div><div class="vocab-def">Hoyt model: social groups in sectors/wedges radiating out from CBD</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Multiple Nuclei Model</div><div class="vocab-def">Harris &amp; Ullman: social groups arranged around a collection of nodes of activities</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Social Area Analysis</div><div class="vocab-def">Statistical analysis to identify where people of similar standards, ethnicity, and lifestyles live within an urban area</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Informal Settlement</div><div class="vocab-def">Residential area where housing is built on land occupants have no legal claim to or not built to city standards (squatter settlements)</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Census Tract</div><div class="vocab-def">Area delineated by U.S. Census Bureau for statistics; corresponds roughly to neighborhoods</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Gentrification</div><div class="vocab-def">Converting urban neighborhood from predominantly low-income, renter-occupied to predominantly middle-income, owner-occupied</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Sprawl</div><div class="vocab-def">Development of new housing at relatively low density at locations not contiguous to existing built-up area</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Density Gradient</div><div class="vocab-def">Change in density from the center of an urban area to its periphery; density decreases with distance</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Smart Growth</div><div class="vocab-def">Approach expanding urban areas to protect rural land by following ten development principles including mixed uses, walkability, compact design</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Urban Growth Boundary</div><div class="vocab-def">Delineation of a boundary around an urban area within which new development must occur</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Zoning Ordinance</div><div class="vocab-def">Law that limits the permitted uses of land and maximum density of development in a community</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Rush Hour</div><div class="vocab-def">Four consecutive 15-minute periods in morning and evening with heaviest volumes of traffic into/out of CBD</div></div>
+      <div class="vocab-item c13"><div class="vocab-term">Suburb</div><div class="vocab-def">Residential or commercial area situated within an urban area but outside the central city</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MISCONCEPTIONS
+════════════════════════════════════════ -->
+<div class="section" id="misconceptions">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag both">Common Traps</div>
+      <h2 class="section-title">What Students Get Wrong</h2>
+    </div>
+
+    <div class="misconception">
+      <div class="mc-wrong"><span class="mc-label">❌ Wrong</span><span class="ch-badge ch12">⭐ Ch 12</span>Range is how far a business is willing to deliver products</div>
+      <div class="mc-right"><span class="mc-label">✅ Right</span>Range is the maximum distance <em>customers</em> are willing to travel to <em>use</em> a service. It's demand-side, not supply-side.</div>
+    </div>
+
+    <div class="misconception">
+      <div class="mc-wrong"><span class="mc-label">❌ Wrong</span><span class="ch-badge ch12">⭐ Ch 12</span>Developing countries always follow the rank-size rule</div>
+      <div class="mc-right"><span class="mc-label">✅ Right</span>Developing countries typically follow the <em>primate city rule</em> (one city dominates massively). Rank-size is more common in wealthier, well-developed nations like the U.S., Canada, and Australia.</div>
+    </div>
+
+    <div class="misconception">
+      <div class="mc-wrong"><span class="mc-label">❌ Wrong</span><span class="ch-badge ch12">⭐ Ch 12</span>A primate city is just the largest city in a country</div>
+      <div class="mc-right"><span class="mc-label">✅ Right</span>A primate city must be <em>more than twice as large</em> as the second-ranking settlement. Every country has a largest city; not every country has a primate city.</div>
+    </div>
+
+    <div class="misconception">
+      <div class="mc-wrong"><span class="mc-label">❌ Wrong</span><span class="ch-badge ch13">🔷 Ch 13</span>The concentric zone model applies equally well to all cities worldwide</div>
+      <div class="mc-right"><span class="mc-label">✅ Right</span>The concentric zone model was built on U.S. cities (Chicago). It does NOT fit European cities (denser centers, wealthy prefer center) or most developing-country cities (where DeBlij's inverted model, Griffin-Ford's sector model, or McGee's multiple nuclei model is more accurate).</div>
+    </div>
+
+    <div class="misconception">
+      <div class="mc-wrong"><span class="mc-label">❌ Wrong</span><span class="ch-badge ch13">🔷 Ch 13</span>Gentrification always benefits the neighborhood</div>
+      <div class="mc-right"><span class="mc-label">✅ Right</span>Gentrification improves physical conditions and attracts investment but displaces lower-income residents who are priced out when rents spike. It's a contested process with both winners and losers.</div>
+    </div>
+
+    <div class="misconception">
+      <div class="mc-wrong"><span class="mc-label">❌ Wrong</span><span class="ch-badge ch12">⭐ Ch 12</span>All Airbnb transactions are consumer services</div>
+      <div class="mc-right"><span class="mc-label">✅ Right</span>It's both: <em>consumer service</em> from the perspective of the guest staying in the house, but <em>business service</em> from the perspective of Airbnb, Inc., whose employees are primarily computer operators managing the platform.</div>
+    </div>
+
+    <div class="misconception">
+      <div class="mc-wrong"><span class="mc-label">❌ Wrong</span><span class="ch-badge ch13">🔷 Ch 13</span>An MSA and a city are the same thing</div>
+      <div class="mc-right"><span class="mc-label">✅ Right</span>An MSA includes the central urbanized area PLUS surrounding counties functionally tied by commuting. The city proper may be a small fraction of the MSA. Indianapolis the city ≠ Indianapolis-Carmel-Anderson MSA (which includes much of central Indiana).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MEMORY HOOKS
+════════════════════════════════════════ -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag both">Memory Hooks</div>
+      <h2 class="section-title">Mnemonics &amp; Metaphors</h2>
+    </div>
+    <div class="mnemonic-grid">
+      <div class="mnemonic-card">
+        <div class="mnemonic-hook c12">Range = Radius, Threshold = Tribe</div>
+        <div class="mnemonic-explain">Range is the geometric radius of the hexagon (how far people will come). Threshold is the "tribe size" — minimum people needed in that hexagon to keep the business alive. Location fails when the tribe inside the radius is too small.</div>
+      </div>
+      <div class="mnemonic-card">
+        <div class="mnemonic-hook c12">RANK SIZE → "Rich and Neat, Kids Stay"</div>
+        <div class="mnemonic-explain">Developed countries follow rank-size: a tidy, regular hierarchy. Think "neat" = ordered = developed. Primate city = messy single dominant city = developing country context.</div>
+      </div>
+      <div class="mnemonic-card">
+        <div class="mnemonic-hook c12">Basic = Bucks In, Nonbasic = Neighborhood</div>
+        <div class="mnemonic-explain">Basic businesses bring bucks <em>in</em> from outside. Nonbasic serve the neighborhood. A new factory (basic) creates demand for barbers, restaurants, dentists (nonbasic). Remove the factory and everything else withers.</div>
+      </div>
+      <div class="mnemonic-card">
+        <div class="mnemonic-hook c13">Concentric = Bulls-eye, Sector = Pie, Nuclei = Polka Dots</div>
+        <div class="mnemonic-explain">Picture the three models as food: concentric zone = target/bulls-eye rings. Sector model = pizza slices. Multiple nuclei = a cookie with chocolate chips (each chip = a node). Draw these in the margin of your test.</div>
+      </div>
+      <div class="mnemonic-card">
+        <div class="mnemonic-hook c13">CBSA = Core Box; CSA = Combined Sauce</div>
+        <div class="mnemonic-explain">CBSA is the core box (one MSA or μSA). CSA is the "combined sauce" — multiple CBSAs mixed together by commuting flows. Always go CBSA → CSA (smaller → bigger).</div>
+      </div>
+      <div class="mnemonic-card">
+        <div class="mnemonic-hook c13">Borchert's 5 Epochs: "Sailors Iron Steel Autos Satellites"</div>
+        <div class="mnemonic-explain">Sail-Wagon → Iron Horse → Steel Rail → Auto-Air-Amenity → Satellite-Electronic-Jet. "Sailors Iron Steel Autos Satellites." Each era reshaped which cities grew and which declined.</div>
+      </div>
+      <div class="mnemonic-card">
+        <div class="mnemonic-hook c12">Hexagons: Not Circles, Not Squares — The Goldilocks Shape</div>
+        <div class="mnemonic-explain">Circles leave gaps. Squares have unequal center-to-edge distances. Hexagons are just right: they tile without gaps AND all points are nearly equidistant from center. That's why geographers use them for market areas.</div>
+      </div>
+      <div class="mnemonic-card">
+        <div class="mnemonic-hook c13">DeBlij = Developing Backwards (Invert U.S. pattern)</div>
+        <div class="mnemonic-explain">In the U.S., the poor live near the center, wealthy escape to suburbs. In sub-Saharan African cities (DeBlij model), it's inverted: wealthy live in inner rings (near services), poorest in outer-ring informal settlements.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PRACTICE QUESTIONS
+════════════════════════════════════════ -->
+<div class="section" id="practice">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag both">Active Recall</div>
+      <h2 class="section-title">Practice Questions</h2>
+      <p class="section-intro">Click any question to reveal the full answer with reasoning. Mix of Easy / Medium / Hard and both chapters.</p>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">01</div>
+        <div class="q-text">What is the difference between the range and threshold of a service, and how do they together determine whether a business locates in a small town vs. a large city?</div>
+        <div class="q-meta"><span class="ch-badge ch12">⭐</span><span class="difficulty easy">Easy</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p><strong>Range</strong> = the maximum distance customers are willing to travel to reach a service. <strong>Threshold</strong> = the minimum number of customers needed for the business to be profitable.<br><br>Together: if a service has a small range (say a convenience store) and a small threshold (~2,000 customers), it can survive in a small settlement. But if a service requires a large threshold (e.g., a stadium needs 80,000+ fans) and has a large range (people travel 100 km), it can only exist in large urban centers. This is WHY there are few operas but many convenience stores — different combinations of range and threshold sort services into a hierarchy of settlements.</p>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">02</div>
+        <div class="q-text">A country's settlement distribution follows the rank-size rule. What does this tell you about the country's level of development? Contrast with a primate city distribution.</div>
+        <div class="q-meta"><span class="ch-badge ch12">⭐</span><span class="difficulty medium">Medium</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p>A <strong>rank-size distribution</strong> suggests the country is sufficiently wealthy and developed to provide a full range of services throughout a hierarchy of settlements. The existence of many medium-sized cities indicates that all regions have enough purchasing power to support diverse services — hospitals, universities, specialty retail.<br><br>By contrast, a <strong>primate city distribution</strong> signals that not enough wealth exists to support a full hierarchy. Services concentrate in one enormous city because only that city has enough population density and purchasing power. Rural residents face long journeys to reach hospitals, schools, and markets — a genuine hardship. This is common in many developing countries (Mexico City dominates Mexico; similar patterns across sub-Saharan Africa).</p>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">03</div>
+        <div class="q-text">Why do geographers use hexagons rather than circles or squares to represent market areas in central place theory?</div>
+        <div class="q-meta"><span class="ch-badge ch12">⭐</span><span class="difficulty easy">Easy</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p><strong>Circles</strong> are imperfect because they overlap or leave gaps when tiled — some people would be in no market area at all, which is obviously not true. <strong>Squares</strong> tile perfectly but have a major flaw: the distance from the center to a corner is greater than the distance from center to the midpoint of a side — so equidistance is violated.<br><br><strong>Hexagons</strong> are the compromise: they tile without gaps (like squares), AND the variation in distance from the center to any point on the edge is much less than a square. This makes them the best geometric approximation of the circular market area that can be tiled across a landscape without leaving anybody unserved.</p>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">04</div>
+        <div class="q-text">Compare and contrast basic and nonbasic businesses. Why does the distinction matter for understanding how settlements grow or decline?</div>
+        <div class="q-meta"><span class="ch-badge ch12">⭐</span><span class="difficulty medium">Medium</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p><strong>Basic businesses</strong> export goods or services primarily to customers outside the settlement — they bring new money into the local economy. <strong>Nonbasic businesses</strong> serve primarily local residents — they circulate money already in the economy.<br><br>The distinction matters because basic businesses are the <em>engine</em> of settlement growth. When a new auto plant (basic) opens, workers move in → their families move in → they need supermarkets, schools, dentists, restaurants (all nonbasic) → the settlement expands. The opposite is equally true: when Detroit's auto industry (basic) declined, the city lost population AND all the nonbasic services collapsed with it. Understanding this relationship helps geographers and policymakers understand why economic diversification matters — over-reliance on a single basic industry (like manufacturing or mining) makes settlements very vulnerable.</p>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">05</div>
+        <div class="q-text">What three factors are used to rank global cities, and why has technology NOT reduced the need for clustering in large cities despite predictions that it would?</div>
+        <div class="q-meta"><span class="ch-badge ch12">⭐</span><span class="difficulty medium">Medium</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p>Global cities are ranked by: (1) <strong>Economic factors</strong> — headquarters of multinationals, financial institutions, law firms; (2) <strong>Political factors</strong> — hosting international organizations and headquarters for national governments; (3) <strong>Cultural factors</strong> — renowned cultural institutions, influential media, sports; plus (4) <strong>Infrastructure factors</strong> — rail terminals, international airports, advanced communications.<br><br>Technology was expected to reduce clustering (you can now email, Zoom, and collaborate remotely), but clustering persists because <em>face-to-face interaction matters most for high-stakes, complex business decisions</em>. When executives of a multinational need to negotiate a merger or a law firm advises on a billion-dollar acquisition, they meet in person. The density of talent, the access to information, and the social networks in global cities create agglomeration economies that Zoom cannot replicate.</p>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">06</div>
+        <div class="q-text">Describe the concentric zone, sector, and multiple nuclei models. For each, identify the geographer(s), the key insight, and which type of city it best describes.</div>
+        <div class="q-meta"><span class="ch-badge ch13">🔷</span><span class="difficulty medium">Medium</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p><strong>Concentric Zone Model (Burgess, 1924):</strong> Five rings radiate from the CBD. Zone 2 = transition (factories, recent immigrants); Zone 3 = working-class; Zone 4 = middle-class; Zone 5 = commuter suburbs. Key insight: distance from the CBD determines socioeconomic status. Best for: early 20th-century U.S. industrial cities (Chicago).<br><br><strong>Sector Model (Hoyt, 1939):</strong> Wedge-shaped sectors radiate from CBD along transportation lines. High-income sector follows the best transit/natural amenities; industrial sector follows rail lines. Key insight: directional growth matters — once a high-income sector establishes, it expands outward, never relocating to the opposite side. Best for: many U.S. and European cities.<br><br><strong>Multiple Nuclei Model (Harris &amp; Ullman, 1945):</strong> Multiple specialized nodes exist, not one CBD. Each node develops its own surrounding zones. Key insight: airports, universities, industrial parks, and shopping districts all generate their own surrounding development. Best for: polycentric modern metros (LA, Houston).</p>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">07</div>
+        <div class="q-text">How does the distribution of social groups in cities of developing countries differ from the concentric zone model that was built on U.S. cities?</div>
+        <div class="q-meta"><span class="ch-badge ch13">🔷</span><span class="difficulty hard">Hard</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p>The classic concentric zone model (Burgess) shows the poor near the center (zone 2: transition zone) and the wealthy in outer suburbs. In many <strong>developing countries</strong>, this is <em>inverted</em>:<br><br>• <strong>Sub-Saharan Africa (DeBlij model):</strong> Wealthy live in inner rings, which have access to paved roads, water, electricity, and health services. The poorest live in rapidly expanding outer rings of informal settlements (squatter settlements) with no legal land claims, no running water, cardboard/wood-box homes, and 2-hour walks to employment.<br><br>• <strong>Latin America (Griffin-Ford):</strong> An elite residential sector pushes outward from CBD along a "spine" (wealthy boulevard). Concentric rings exist, but the sector distorts them — the wealthiest sector is in the same quadrant from center to periphery, while squatter settlements ring the periferico (outer zone).<br><br>The key difference: in U.S. cities, the wealthy "fled" the center to suburbs. In most developing cities, the wealthy stay near the center where services are best, and the poor are pushed outward to wherever land is cheapest (hillsides, floodplains, peripheral dumps).</p>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">08</div>
+        <div class="q-text">What is gentrification? What forces drive it, and who benefits vs. who is harmed?</div>
+        <div class="q-meta"><span class="ch-badge ch13">🔷</span><span class="difficulty medium">Medium</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p><strong>Gentrification</strong> is the process of converting an urban neighborhood from a predominantly low-income, renter-occupied area to a predominantly middle-income, owner-occupied area.<br><br><strong>Driving forces:</strong> Desire for urban amenities (walkability, cultural venues, no commute for downtown workers); lower purchase prices than suburbs; historic architecture; city incentives (low-cost renovation loans, tax breaks).<br><br><strong>Who benefits:</strong> Higher-income residents who gain a larger, cheaper-than-suburbs home with urban character; retailers targeting higher-income consumers; property tax base of the city increases; overall crime often decreases.<br><br><strong>Who is harmed:</strong> Lower-income residents who are priced out as rents spike after neighborhood "improves." They are often displaced to more distant, less-served areas — a form of socioeconomic exclusion. Critics argue government renovation subsidies are essentially subsidies for the middle class at the expense of the poor.</p>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">09</div>
+        <div class="q-text">Explain how Amazon's e-commerce model applies the three elements of central place theory (market area, range, threshold) to its fulfillment network.</div>
+        <div class="q-meta"><span class="ch-badge ch12">⭐</span><span class="difficulty hard">Hard</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p>Amazon's geography mirrors central place theory remarkably well:<br><br>• <strong>Market area:</strong> Amazon divides the U.S. into delivery zones, each centered on a fulfillment center (the "central place"). Each fulfillment center serves a defined geographic region — effectively a hinterland.<br><br>• <strong>Threshold:</strong> Fulfillment centers require very large thresholds (massive population density nearby) to justify the enormous investment. This is why they concentrate in more densely populated states — where enough customers generate sufficient order volume to make each center profitable.<br><br>• <strong>Range:</strong> Amazon uses a hierarchical distribution — long-range (Amazon Air connecting fulfillment centers to 50 airports), medium-range (sorting/parcel hubs distributing to local areas), and short-range "last mile" (delivery vans from sorting centers to homes). This mimics the nested hexagon hierarchy of central place theory: smallest market areas served by last-mile, largest served by the air network.<br><br>The gravity model also applies: fulfillment centers are placed where population density (threshold) is high and delivery distance (range) to customers is minimized.</p>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">10</div>
+        <div class="q-text">Why do offshore financial service centers tend to be island microstates or dependencies? What two advantages do they offer, and what are the global consequences?</div>
+        <div class="q-meta"><span class="ch-badge ch12">⭐</span><span class="difficulty hard">Hard</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p>Island microstates (Cayman Islands, Bahamas, Bermuda) and dependencies (Jersey, Isle of Man, Hong Kong) become offshore financial centers because they have <em>independent legal systems</em> that allow them to write very different laws than their larger neighbors — specifically enabling two key advantages:<br><br>1. <strong>Taxes:</strong> Income, profits, and capital gains taxes are very low or zero. Corporations incorporate offshore to shield assets from home-country taxation. The U.S. alone loses an estimated $100 billion/year in tax revenue.<br><br>2. <strong>Privacy:</strong> Strict bank secrecy laws prevent disclosure of client assets to home countries. Individuals facing lawsuits, divorces, or creditors can shelter assets offshore beyond the reach of domestic courts.<br><br><strong>Global consequences:</strong> Wealthy individuals and corporations avoid taxation that funds public services in their home countries. Governments and international bodies (IMF, Tax Justice Network) increasingly push for information-sharing agreements, but enforcement remains difficult due to jurisdictional independence of these centers.</p>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">11</div>
+        <div class="q-text">"Public transport in the United States faces a vicious cycle." Explain what this means and identify the structural reasons the U.S. relies more on private vehicles than most other developed countries.</div>
+        <div class="q-meta"><span class="ch-badge ch13">🔷</span><span class="difficulty hard">Hard</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p><strong>The vicious cycle:</strong> Low ridership → fares don't cover operating costs → fares must be raised → higher fares drive away more riders → ridership falls further → service must be cut → even fewer riders → the cycle continues.<br><br><strong>Structural reasons for U.S. car dependence:</strong><br>• Auto-Air-Amenity Epoch (1920–1970): urban development sprawled around car travel, making distances too great for walking to transit stops<br>• Federal government pays 90% of interstate highway construction but transit is largely locally funded<br>• Gasoline prices kept artificially low through tax policy (no road pricing that reflects environmental cost)<br>• Suburban low-density zoning makes transit uneconomical (not enough riders per route)<br>• Cultural value placed on privacy, flexibility, and individual freedom — cars symbolize independence<br><br>Compare to Munich (Germany): similar metro population to Indianapolis, yet has 103 km of underground rail, 530 km of elevated rail, and 79 km of trams. The difference is policy investment over decades, not merely geography.</p>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">12</div>
+        <div class="q-text">Trace Mexico City's urban development through its three historical stages. What urban models can be applied to understand its modern spatial structure?</div>
+        <div class="q-meta"><span class="ch-badge ch13">🔷</span><span class="difficulty hard">Hard</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p><strong>Stage 1 — Precolonial (Aztec Tenochtitlán):</strong> Founded 1325 on a marshy island in Lake Texcoco. The Great Temple at the center; causeways linked island to mainland; canals for movement; population 200,000–400,000. The CBD equivalent was sacred/religious.<br><br><strong>Stage 2 — Colonial (1521–1820s):</strong> Spanish destroyed Tenochtitlán, built new city on same site. Streets laid in gridiron pattern radiating from the Zócalo (main plaza). Classic Laws of the Indies planning: church + plaza at center, government buildings around it. European colonial imprint over indigenous urban form.<br><br><strong>Stage 3 — Modern:</strong> Metro population 22 million. Models applicable:<br>• <strong>Concentric zones (inverted):</strong> Like other developing cities, the poorest live in outer rings — millions in informal settlements on hillsides (hillside favelas visible in aerial photos), where land is cheapest. Highest-cost housing near the center.<br>• <strong>Sector model:</strong> High-income sector extends southwest along Paseo de la Reforma (designed by Emperor Maximilian, 1864–1867, modeled on Champs-Élysées). Physical geography reinforces this — higher elevation in the west, while the dried lake bed to the north/east is lower and associated with poorer areas.<br><br>Mexico City exemplifies why developing-country cities cannot be understood with models built on U.S. cities.</p>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">13</div>
+        <div class="q-text">What is suburban sprawl, what causes it, and how does "smart growth" attempt to address it? Give a real example of a smart growth policy.</div>
+        <div class="q-meta"><span class="ch-badge ch13">🔷</span><span class="difficulty medium">Medium</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p><strong>Sprawl</strong> = development of new housing at relatively low density at locations not contiguous to the existing built-up area. Think Swiss cheese: pockets of development with gaps of open land between them.<br><br><strong>Causes:</strong> Developers seek cheap land on urban fringe; families desire large lots; local governments allow low-density zoning; lack of road pricing (drivers don't pay true cost of road use); federal highway subsidies; low U.S. gasoline prices; suburban school quality.<br><br><strong>Costs of sprawl:</strong> Local governments must extend roads and utilities to disconnected developments (expensive); agricultural land is consumed; residents drive longer distances (more energy use, pollution); less efficient public service delivery.<br><br><strong>Smart growth</strong> counters sprawl by: mixing residential and commercial uses, requiring a range of housing types, creating walkable neighborhoods, promoting compact design, and preserving rural/agricultural land. Its key implementation tool is the <strong>urban growth boundary (UGB)</strong>.<br><br><strong>Example:</strong> Portland, Oregon requires all new development to occur within its UGB. Cities can annex only land already inside the UGB. This prevents leap-frog sprawl and concentrates growth in already-served areas. Miami-Dade County, Florida uses a similar development boundary to limit urban expansion into the Everglades.</p>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="q-block" onclick="toggleQ(this)">
+      <div class="q-header">
+        <div class="q-num">14</div>
+        <div class="q-text">SYNTHESIS: How does central place theory (Chapter 12) connect to the urban structure models (Chapter 13)? Where do the two chapters converge?</div>
+        <div class="q-meta"><span class="ch-badge ch12">⭐</span><span class="ch-badge ch13" style="margin-left:0;">🔷</span><span class="difficulty hard">Hard</span><div class="toggle-icon">+</div></div>
+      </div>
+      <div class="q-answer">
+        <p>Chapter 12's central place theory explains <em>between-city</em> patterns: why some settlements are larger and offer more services, why they're spaced the way they are, and how market areas nest hierarchically. Chapter 13's urban structure models explain <em>within-city</em> patterns: where inside a large city different groups live and activities locate.<br><br><strong>They converge in several ways:</strong><br><br>1. <strong>Scale of analysis:</strong> Central place theory's hierarchy (hamlet → village → town → city) is the macro view; the urban models zoom into what's inside the large city at the top of that hierarchy. Both use the concept of clustering driven by economic forces.<br><br>2. <strong>CBD:</strong> The CBD in Chapter 13 is essentially the "central place" of Chapter 12 applied within a city. The CBD is where services with the highest thresholds and largest ranges cluster — the same logic at a smaller scale.<br><br>3. <strong>E-commerce &amp; suburban services:</strong> As the galactic/peripheral model (Ch 13) shows, edge cities are forming on suburban beltways. This is central place theory operating within a metro — suburban edge cities become mini-central-places for their surrounding residential areas, reducing the primacy of the downtown CBD.<br><br>4. <strong>Global cities (Ch 12) = apex of Ch 13 models:</strong> London and New York as alpha++ global cities are at the very top of the central place hierarchy worldwide. Understanding their internal structure requires Ch 13 tools (multiple nuclei, sector models).</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<div style="background:var(--bg2); border-top:1px solid var(--border); padding:32px 24px; text-align:center; margin-top:0;">
+  <div style="font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">AP Human Geography · The Cultural Landscape</div>
+  <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:12px;">
+    <span class="pill pill-12">⭐ Chapter 12: Settlements &amp; Services (pp. 390–415)</span>
+    <span class="pill pill-13">🔷 Chapter 13: Urban Patterns (pp. 416–449)</span>
+  </div>
+  <div style="font-size:12px; color:var(--muted);">All ⭐ markers = Chapter 12 · All 🔷 markers = Chapter 13</div>
+</div>
+
+<script>
+function toggleQ(el) {
+  const answer = el.querySelector('.q-answer');
+  const isOpen = el.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.q-block.open').forEach(b => {
+    b.classList.remove('open');
+    b.querySelector('.q-answer').classList.remove('open');
+  });
+  if (!isOpen) {
+    el.classList.add('open');
+    answer.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
